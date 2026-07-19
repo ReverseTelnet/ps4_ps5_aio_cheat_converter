@@ -124,7 +124,7 @@ import re
 
 
 def remove_xml_junk_data(file_data):
-    match = re.search('<\?xml.*</Trainer>', file_data, flags=re.DOTALL)
+    match = re.search(r'<\?xml.*</Trainer>', file_data, flags=re.DOTALL)
     if match:
         normalized = match.group()
     else:
@@ -141,7 +141,7 @@ def remove_xml_junk_data(file_data):
 
 
 
-'''
+r'''
 For unknown reasons, many of the MC4 files, once decrypted, escape the XML reserved characters.
 
     • &lt;   <
@@ -174,7 +174,7 @@ Development Note:
 
 
 def replace_escaped_reserved_characters(file_data):
-    normalized = file_data.replace('&lt;', '<').replace('&gt;', '>').replace('\&quot;', '"').replace("\&apos;", "'").replace('&quot;', '"').replace("&apos;", "'")
+    normalized = file_data.replace(r'&lt;', '<').replace(r'&gt;', '>').replace(r'\&quot;', '"').replace(r'\&apos;', "'").replace(r'&quot;', '"').replace(r'&apos;', "'")
     return normalized
 
 
